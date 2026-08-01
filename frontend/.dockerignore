@@ -1,0 +1,10 @@
+node_modules
+.next
+.npm-cache
+dist
+.wrangler
+build
+out
+.env*
+npm-debug.log*
+.git

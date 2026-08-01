@@ -1,0 +1,15 @@
+aws_region      = "eu-west-3"
+project_name    = "polylingual-support"
+backend_image   = "123456789012.dkr.ecr.eu-west-3.amazonaws.com/polylingual-support-api:REPLACE_ME"
+# Optional: leave blank to let Terraform generate a 32-character RDS password.
+db_password     = ""
+llm_provider    = "nvidia"
+nvidia_api_key  = "SET_VIA_TF_VAR_NVIDIA_API_KEY_INSTEAD_OF_COMMITTING"
+nvidia_base_url = "https://integrate.api.nvidia.com/v1"
+nvidia_model    = "z-ai/glm-5.2"
+nvidia_enable_thinking          = false
+nvidia_max_tokens               = 280
+nvidia_request_timeout_seconds  = 35
+
+# Optional fallback provider. Keep this empty when using NVIDIA GLM.
+anthropic_api_key = ""

@@ -1,0 +1,15 @@
+{
+  "annotations": {"list": []},
+  "editable": true,
+  "panels": [
+    {"type": "stat", "title": "Tickets processed", "gridPos": {"h": 8, "w": 6, "x": 0, "y": 0}, "targets": [{"expr": "sum(polylingual_tickets_total)"}]},
+    {"type": "stat", "title": "Auto-resolution rate", "gridPos": {"h": 8, "w": 6, "x": 6, "y": 0}, "targets": [{"expr": "sum(polylingual_tickets_total{status=\"auto_resolved\"}) / clamp_min(sum(polylingual_tickets_total), 1)"}], "fieldConfig": {"defaults": {"unit": "percentunit"}}},
+    {"type": "stat", "title": "Estimated LLM spend", "gridPos": {"h": 8, "w": 6, "x": 12, "y": 0}, "targets": [{"expr": "sum(polylingual_llm_estimated_cost_usd_total)"}], "fieldConfig": {"defaults": {"unit": "currencyUSD"}}},
+    {"type": "timeseries", "title": "P95 resolution latency", "gridPos": {"h": 8, "w": 6, "x": 18, "y": 0}, "targets": [{"expr": "histogram_quantile(0.95, sum(rate(polylingual_resolution_latency_seconds_bucket[5m])) by (le))"}], "fieldConfig": {"defaults": {"unit": "s"}}},
+    {"type": "timeseries", "title": "Tickets by outcome", "gridPos": {"h": 10, "w": 24, "x": 0, "y": 8}, "targets": [{"expr": "sum(rate(polylingual_tickets_total[5m])) by (status)", "legendFormat": "{{status}}"}]}
+  ],
+  "schemaVersion": 39,
+  "title": "PolyLingual Support Operations",
+  "version": 1
+}
+
